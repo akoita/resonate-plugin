@@ -1,0 +1,22 @@
+{
+  "name": "resonate",
+  "version": "0.1.0",
+  "description": "Find, explain, save and play music on Resonate, the music service where artists keep at least 85% of every sale. Free actions only.",
+  "author": { "name": "Aboubakar Koïta", "url": "https://github.com/akoita" },
+  "homepage": "https://github.com/akoita/resonate",
+  "repository": "https://github.com/akoita/resonate-plugin",
+  "license": "LicenseRef-AllRightsReserved",
+  "keywords": ["music", "listening", "playlists", "artists", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Resonate",
+    "shortDescription": "Find, explain, save and play music on Resonate.",
+    "longDescription": "Search Resonate's catalog, read sourced facts about a track (credits, tempo, key, the artist's own note and AI-use declaration), show a track or album as a card, and, after you connect your account, save tracks, follow artists, build playlists and play on your own open Resonate. The assistant can never buy, pay or move money.",
+    "developerName": "Aboubakar Koïta",
+    "category": "Entertainment",
+    "capabilities": [],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "resonate",
+  "plugins": [
+    {
+      "name": "resonate",
+      "source": { "source": "local", "path": "./plugins/resonate" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Entertainment"
+    }
+  ]
+}

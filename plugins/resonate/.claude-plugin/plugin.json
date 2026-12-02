@@ -1,0 +1,11 @@
+{
+  "name": "resonate",
+  "displayName": "Resonate",
+  "version": "0.1.0",
+  "description": "Find, explain, save and play music on Resonate, the music service where artists keep at least 85% of every sale. Connects the Resonate MCP server (free actions only) and teaches the assistant to use it the Resonate way.",
+  "author": { "name": "Aboubakar Koïta", "url": "https://github.com/akoita" },
+  "homepage": "https://github.com/akoita/resonate",
+  "repository": "https://github.com/akoita/resonate-plugin",
+  "license": "LicenseRef-AllRightsReserved",
+  "keywords": ["music", "listening", "playlists", "artists", "mcp"]
+}
