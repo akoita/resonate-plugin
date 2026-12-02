@@ -1,0 +1,12 @@
+{
+  "name": "resonate-focus-hooks",
+  "displayName": "Resonate focus hooks",
+  "version": "0.1.0",
+  "description": "Optional for Claude Code: ends your running Resonate focus session when the Claude Code session ends. It never starts music. Needs the resonate plugin.",
+  "author": { "name": "Aboubakar Koïta", "url": "https://github.com/akoita" },
+  "homepage": "https://github.com/akoita/resonate",
+  "repository": "https://github.com/akoita/resonate-plugin",
+  "license": "LicenseRef-AllRightsReserved",
+  "keywords": ["music", "focus", "hooks"],
+  "defaultEnabled": false
+}

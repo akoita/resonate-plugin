@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Validates the Resonate plugin: both manifests, the marketplace files, the
-// MCP server reference and every skill. No dependencies; run with Node 20+.
+// Validates the Resonate plugins: both manifests, the marketplace files, the
+// MCP server reference, every skill, and the optional focus hooks plugin.
+// No dependencies; run with Node 20+.
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
@@ -20,6 +21,11 @@ const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 // Tools that take payment live on Resonate's producer endpoint and must never
 // be referenced by this plugin (free actions only).
 const PAID_TOOLS = ["stem.quote", "stem.download"];
+// The only hook allowed: on session end, end the focus session. No hook may
+// start music (akoita/resonate#2825).
+const HOOK_EVENTS = new Set(["SessionEnd"]);
+const HOOK_TOOLS = new Set(["focus.end"]);
+const HOOK_SERVER = "plugin:resonate:resonate";
 const SECRET = /(api[_-]?key|secret|token|password|bearer)\s*[:=]\s*["']?[A-Za-z0-9_\-]{12,}/i;
 
 const claudeMarket = readJson(".claude-plugin/marketplace.json");
@@ -55,6 +61,10 @@ for (const entry of entries) {
 
 function checkPlugin(entry, dir) {
   const rel = relative(root, dir);
+  if (existsSync(join(dir, "hooks"))) {
+    checkHooksPlugin(entry, dir, rel);
+    return;
+  }
   const claude = readJson(join(rel, ".claude-plugin/plugin.json"));
   const codex = readJson(join(rel, ".codex-plugin/plugin.json"));
   for (const [label, manifest] of [["Claude", claude], ["Codex", codex]]) {
@@ -130,6 +140,47 @@ function checkPlugin(entry, dir) {
   }
 }
 
+/**
+ * A hooks plugin is Claude Code only, off by default, never listed for Codex
+ * or a directory (they refuse hooks), and can only end a focus session.
+ */
+function checkHooksPlugin(entry, dir, rel) {
+  if (entry.file !== ".claude-plugin/marketplace.json") fail(`${entry.file}: ${entry.name} has hooks and must not be listed there`);
+  const claude = readJson(join(rel, ".claude-plugin/plugin.json"));
+  if (claude) {
+    if (claude.name !== entry.name) fail(`${rel}: manifest name "${claude.name}" differs from the marketplace entry "${entry.name}"`);
+    if (!/^\d+\.\d+\.\d+$/.test(claude.version ?? "")) fail(`${rel}: manifest needs a semver version`);
+    if (!claude.description || !claude.author?.name) fail(`${rel}: manifest needs a description and author.name`);
+    if (claude.defaultEnabled !== false) fail(`${rel}: a hooks plugin must set "defaultEnabled": false`);
+  }
+  if (existsSync(join(dir, ".codex-plugin"))) fail(`${rel}: a hooks plugin is for Claude Code only`);
+  if (existsSync(join(dir, ".mcp.json"))) fail(`${rel}: a hooks plugin uses the resonate plugin's server and declares none`);
+  const hooks = readJson(join(rel, "hooks/hooks.json"));
+  const events = Object.entries(hooks?.hooks ?? {});
+  if (!events.length) fail(`${rel}: hooks/hooks.json declares no hook`);
+  for (const [event, groups] of events) {
+    if (!HOOK_EVENTS.has(event)) fail(`${rel}: hook event ${event} is not allowed`);
+    for (const group of groups ?? []) {
+      for (const hook of group.hooks ?? []) {
+        if (hook.type !== "mcp_tool") fail(`${rel}: ${event} hooks may only call an MCP tool (found ${hook.type})`);
+        if (hook.server !== HOOK_SERVER) fail(`${rel}: ${event} hook must call ${HOOK_SERVER}`);
+        if (!HOOK_TOOLS.has(hook.tool)) fail(`${rel}: ${event} hook may only call ${[...HOOK_TOOLS].join(", ")} (found ${hook.tool})`);
+        if (hook.onFailure !== "continue") fail(`${rel}: ${event} hook must use onFailure "continue"`);
+        if (hook.input && Object.keys(hook.input).length) fail(`${rel}: ${event} hook must send no input`);
+      }
+    }
+  }
+  const readme = existsSync(join(dir, "README.md")) ? readFileSync(join(dir, "README.md"), "utf8") : "";
+  if (readme.replace(/```[\s\S]*?```/g, "").split(/\s+/).filter(Boolean).length < 40) fail(`${rel}: README.md needs at least 40 words`);
+  for (const file of walk(dir)) {
+    if (/\.(png|jpe?g|gif|webp|ico)$/i.test(file)) continue;
+    const text = readFileSync(file, "utf8");
+    if (file.endsWith(".json") && text.includes("focus.start")) fail(`${relative(root, file)}: must not reference focus.start`);
+    for (const tool of PAID_TOOLS) if (text.includes(tool)) fail(`${relative(root, file)}: references the paid tool ${tool}`);
+    if (SECRET.test(text)) fail(`${relative(root, file)}: looks like it holds a secret`);
+  }
+}
+
 function* walk(dir) {
   for (const name of readdirSync(dir)) {
     const path = join(dir, name);
@@ -143,4 +194,4 @@ if (errors.length) {
   for (const error of errors) console.error(`  - ${error}`);
   process.exit(1);
 }
-console.log(`✓ ${entries.length} marketplace entr${entries.length === 1 ? "y" : "ies"} and their plugin are valid`);
+console.log(`✓ ${entries.length} marketplace entr${entries.length === 1 ? "y" : "ies"} and their plugins are valid`);

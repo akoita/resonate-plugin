@@ -7,9 +7,10 @@ it can never buy, pay or move money.
 | Path | What it is |
 | --- | --- |
 | `plugins/resonate/` | The plugin: Claude and Codex manifests, `.mcp.json`, skills, README, licence |
+| `plugins/resonate-focus-hooks/` | Optional, Claude Code only, off by default: ends your focus session when a Claude Code session ends. Not listed in directories (they refuse hooks) |
 | `.claude-plugin/marketplace.json` | Marketplace file for Claude (Codex reads it too) |
 | `.agents/plugins/marketplace.json` | Marketplace file for Codex |
-| `scripts/validate.mjs` | Checks both manifests, the server reference and the skills (CI) |
+| `scripts/validate.mjs` | Checks both manifests, the server reference, the skills, and that hooks can only end a focus session (CI) |
 
 ## Install
 
@@ -17,6 +18,8 @@ it can never buy, pay or move money.
 - Claude (chat and Cowork): Customize, Plugins, Add, Add marketplace, then
   `akoita/resonate-plugin`.
 - Codex: `codex plugin marketplace add akoita/resonate-plugin`.
+- Optional focus hooks (Claude Code): `/plugin install resonate-focus-hooks@resonate`,
+  then `claude plugin enable resonate-focus-hooks@resonate`. See its README.
 
 The server URL in `plugins/resonate/.mcp.json` points at the Resonate
 environment testers use. Change it in one place when production opens, and raise

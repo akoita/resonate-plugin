@@ -14,6 +14,9 @@ a music service where artists keep at least 85% of every sale.
 - **The `resonate-listening` skill**, which teaches the assistant to use those
   tools well: explain why it picked a track, ask before changing your library,
   and never present Resonate as a place to buy through the chat.
+- **The `resonate-focus` skill**: when you ask for music to work to, the
+  assistant builds a focus session (length, energy, vocals) on your open
+  Resonate. It offers at most once and never starts one without your yes.
 
 ## Install
 
@@ -28,7 +31,8 @@ a music service where artists keep at least 85% of every sale.
 
 Ask things like "find me calm instrumental music on Resonate", "tell me about
 this track", "save it and follow the artist" or "make a playlist called Morning
-and play it on my Resonate". The first library or playback request opens
+and play it on my Resonate", or "50 minutes of low-energy music without vocals
+while I work". The first library or playback request opens
 Resonate's sign-in and consent page.
 
 ## Data

@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:resonate:resonate",
+            "tool": "focus.end",
+            "input": {},
+            "onFailure": "continue",
+            "timeout": 10,
+            "statusMessage": "Ending your Resonate focus session"
+          }
+        ]
+      }
+    ]
+  }
+}
