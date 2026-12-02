@@ -1,12 +1,20 @@
 {
   "name": "resonate",
   "description": "Resonate for Claude: find, explain, save and play music on Resonate.",
-  "owner": { "name": "Aboubakar Koïta", "url": "https://github.com/akoita" },
+  "owner": {
+    "name": "Aboubakar Koïta",
+    "url": "https://github.com/akoita"
+  },
   "plugins": [
     {
       "name": "resonate",
       "source": "./plugins/resonate",
       "description": "The Resonate MCP server (free actions only) and a listening skill."
+    },
+    {
+      "name": "resonate-focus-hooks",
+      "source": "./plugins/resonate-focus-hooks",
+      "description": "Optional, off by default: ends your Resonate focus session when the Claude Code session ends. Never starts music."
     }
   ]
 }
