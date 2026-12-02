@@ -1,2 +1,39 @@
-# resonate-plugin
-Resonate plugin for Claude and Codex: the Resonate MCP server plus listening skills
+# Resonate plugin
+
+One plugin for Claude (chat, Cowork, Claude Code) and Codex that connects the
+Resonate MCP server and teaches the assistant to use it well. Free actions only:
+it can never buy, pay or move money.
+
+| Path | What it is |
+| --- | --- |
+| `plugins/resonate/` | The plugin: Claude and Codex manifests, `.mcp.json`, skills, README, licence |
+| `.claude-plugin/marketplace.json` | Marketplace file for Claude (Codex reads it too) |
+| `.agents/plugins/marketplace.json` | Marketplace file for Codex |
+| `scripts/validate.mjs` | Checks both manifests, the server reference and the skills (CI) |
+
+## Install
+
+- Claude Code: `/plugin install resonate --marketplace akoita/resonate-plugin`
+- Claude (chat and Cowork): Customize, Plugins, Add, Add marketplace, then
+  `akoita/resonate-plugin`.
+- Codex: `codex plugin marketplace add akoita/resonate-plugin`.
+
+The server URL in `plugins/resonate/.mcp.json` points at the Resonate
+environment testers use. Change it in one place when production opens, and raise
+`version` in both manifests on every release.
+
+## Develop
+
+```bash
+node scripts/validate.mjs        # repository rules
+claude plugin validate .         # Claude's own validator, when installed
+claude --plugin-dir ./plugins/resonate
+```
+
+Server-side rules, tools and the directory test cases live in the Resonate app
+repository (`docs/architecture/mcp_server.md`,
+`docs/architecture/mcp_directory_review.md`).
+
+## Licence
+
+All rights reserved. See `LICENSE`.

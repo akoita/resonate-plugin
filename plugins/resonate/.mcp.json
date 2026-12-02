@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "resonate": {
+      "type": "http",
+      "url": "https://api-staging.resonate.pydes.xyz/mcp"
+    }
+  }
+}
