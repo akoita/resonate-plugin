@@ -3,6 +3,9 @@
 Find, explain, save and play music on Resonate from Claude or Codex. Resonate is
 a music service where artists keep at least 85% of every sale.
 
+> Early version. It connects to Resonate's staging (testers') server, and it
+> has not been tested in Codex yet.
+
 ## What it adds
 
 - **The Resonate MCP server** (`.mcp.json`). Without signing in, the assistant
