@@ -1,6 +1,6 @@
 {
   "name": "resonate",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Find, explain, save and play music on Resonate, the music service where artists keep at least 85% of every sale. Free actions only.",
   "author": { "name": "Aboubakar Koïta", "url": "https://github.com/akoita" },
   "homepage": "https://github.com/akoita/resonate",
