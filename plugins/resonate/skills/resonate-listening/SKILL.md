@@ -11,18 +11,18 @@ and rules when the user asks for music.
 
 ## Find music
 
-1. Call `catalog.search` with a short query built from what the user asked for
+1. Call `catalog_search` with a short query built from what the user asked for
    (genre, mood, artist or title). Keep `limit` at 10 or less.
 2. Present a few results with title and artist. For each pick, give one plain
    reason tied to what the user asked ("it matches the calm, instrumental mood
    you asked for"). Never invent facts about a track.
-3. To show a result, call `catalog.card` with its `releaseId` (or `trackId`).
+3. To show a result, call `catalog_card` with its `releaseId` (or `trackId`).
    Where the host shows cards, the user gets Play, Save and a "Support this
    artist" link. Elsewhere, read back the text the tool returns.
 
 ## Explain a track
 
-Call `track.about`. Report only what it returns, and say where a fact comes
+Call `track_about`. Report only what it returns, and say where a fact comes
 from when the tool names a source (the artist, the release, a measurement).
 Mention the artist's AI-use declaration when the user asks about AI. Quote the
 artist's own note in their words, not a paraphrase.
@@ -32,15 +32,15 @@ artist's own note in their words, not a paraphrase.
 These tools need the user to connect their Resonate account. The first call
 opens Resonate's sign-in and consent page; tell the user that is expected.
 
-- Save, follow and playlists (`library.save_track`, `artist.follow`,
-  `playlist.create`, `playlist.add_tracks`): do them when the user asked for
+- Save, follow and playlists (`library_save_track`, `artist_follow`,
+  `playlist_create`, `playlist_add_tracks`): do them when the user asked for
   that change. If you are proposing a change the user did not ask for, ask
   first.
-- Play (`playback.play`): Resonate asks the user to confirm on their open
+- Play (`playback_play`): Resonate asks the user to confirm on their open
   Resonate before anything plays. If the tool answers `NO_ACTIVE_DEVICE`, ask
   the user to open Resonate on the device they want to listen on, then try
   again once.
-- Taste (`taste.summary`): read it only to personalise picks the user asked
+- Taste (`taste_summary`): read it only to personalise picks the user asked
   for. Do not repeat it back unless asked. If the call is refused, the user
   switched sharing off; carry on without it.
 

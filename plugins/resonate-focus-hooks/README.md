@@ -27,7 +27,7 @@ from the Installed tab of `/plugin`.
 
 ## How it works
 
-One `SessionEnd` hook calls the connector's `focus.end` tool with no input.
+One `SessionEnd` hook calls the connector's `focus_end` tool with no input.
 If you have no session running, or the call fails, nothing else happens and
 Claude Code exits as usual. It ends your latest focus session on Resonate,
 even one another assistant started.

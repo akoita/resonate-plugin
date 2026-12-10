@@ -6,7 +6,7 @@
           {
             "type": "mcp_tool",
             "server": "plugin:resonate:resonate",
-            "tool": "focus.end",
+            "tool": "focus_end",
             "input": {},
             "onFailure": "continue",
             "timeout": 10,

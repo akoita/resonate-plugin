@@ -20,11 +20,12 @@ const readJson = (path) => {
 const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 // Tools that take payment live on Resonate's producer endpoint and must never
 // be referenced by this plugin (free actions only).
-const PAID_TOOLS = ["stem.quote", "stem.download"];
+const PAID_TOOLS = ["stem.quote", "stem.download", "stem_quote", "stem_download"];
 // The only hook allowed: on session end, end the focus session. No hook may
 // start music (akoita/resonate#2825).
 const HOOK_EVENTS = new Set(["SessionEnd"]);
-const HOOK_TOOLS = new Set(["focus.end"]);
+// The listener endpoint lists tools as `area_action` (akoita/resonate#2903).
+const HOOK_TOOLS = new Set(["focus_end"]);
 const HOOK_SERVER = "plugin:resonate:resonate";
 const SECRET = /(api[_-]?key|secret|token|password|bearer)\s*[:=]\s*["']?[A-Za-z0-9_\-]{12,}/i;
 
@@ -175,7 +176,7 @@ function checkHooksPlugin(entry, dir, rel) {
   for (const file of walk(dir)) {
     if (/\.(png|jpe?g|gif|webp|ico)$/i.test(file)) continue;
     const text = readFileSync(file, "utf8");
-    if (file.endsWith(".json") && text.includes("focus.start")) fail(`${relative(root, file)}: must not reference focus.start`);
+    if (file.endsWith(".json") && /focus[._]start/.test(text)) fail(`${relative(root, file)}: must not reference focus.start`);
     for (const tool of PAID_TOOLS) if (text.includes(tool)) fail(`${relative(root, file)}: references the paid tool ${tool}`);
     if (SECRET.test(text)) fail(`${relative(root, file)}: looks like it holds a secret`);
   }
