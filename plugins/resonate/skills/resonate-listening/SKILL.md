@@ -1,6 +1,6 @@
 ---
 name: resonate-listening
-description: Use when the user wants to find, learn about, save, organise or play music on Resonate, asks about an artist or track on Resonate, or wants a playlist built from Resonate's catalog.
+description: Use when the user wants to find, learn about, save, organise or play music on Resonate, asks who an artist is or about a track on Resonate, or wants a playlist built from Resonate's catalog.
 ---
 
 # Listening on Resonate
@@ -12,7 +12,8 @@ and rules when the user asks for music.
 ## Find music
 
 1. Call `catalog_search` with a short query built from what the user asked for
-   (genre, mood, artist or title). Keep `limit` at 10 or less.
+   (genre, mood, artist or title). Plain words work: "calm electronic" finds
+   releases tagged with that genre and mood. Keep `limit` at 10 or less.
 2. Present a few results with title and artist. For each pick, give one plain
    reason tied to what the user asked ("it matches the calm, instrumental mood
    you asked for"). Never invent facts about a track.
@@ -26,6 +27,14 @@ Call `track_about`. Report only what it returns, and say where a fact comes
 from when the tool names a source (the artist, the release, a measurement).
 Mention the artist's AI-use declaration when the user asks about AI. Quote the
 artist's own note in their words, not a paraphrase.
+
+## Explain an artist
+
+When the user asks who an artist is or what their best tracks are, call
+`artist_about` with the `artistId` from a `catalog_search` result (or the
+artist's exact name). Use the artist's own profile text, their releases and
+`topTracks`. Say "most listened lately" only when `topTracksRankedBy` is
+`listeners_30d`; otherwise say these are tracks from their newest releases.
 
 ## Act for the user
 
