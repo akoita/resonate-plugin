@@ -14,6 +14,8 @@ Built in public: the source is here to read, but it is not open source (see
 - It is tested in Claude Code. The **Codex** manifests follow Codex's plugin
   format but have **not been tested in Codex** yet.
 - The optional focus hooks have not yet run against a live signed-in session.
+- Signing in with a Claude account ("Continue with Claude") is supported by
+  the server but only appears once Resonate is listed in Claude's directory.
 
 | Path | What it is |
 | --- | --- |

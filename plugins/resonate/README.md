@@ -38,6 +38,15 @@ and play it on my Resonate", or "50 minutes of low-energy music without vocals
 while I work". The first library or playback request opens
 Resonate's sign-in and consent page.
 
+### Sign in with your Claude account
+
+Resonate supports Claude's "Continue with Claude": when Claude offers it while
+you connect Resonate, you can sign in, or create your Resonate account, with
+your Claude account, and the consent page still shows what the plugin may do.
+Your passkey keeps working. Claude offers this option only for connectors in
+its directory, so it appears once Resonate is listed there; until then you sign
+in to Resonate as usual.
+
 ## Data
 
 The plugin sends your requests to Resonate's MCP server. Resonate does not keep
